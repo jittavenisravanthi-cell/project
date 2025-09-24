@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Blog Application</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+
+    body {
+      background: linear-gradient(135deg, #e3f2fd, #f1f8e9);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Common container */
+    .container {
+      background: #fff;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      width: 90%;
+      max-width: 500px;
+      text-align: center;
+    }
+
+    h1, h2 { color: #333; margin-bottom: 15px; }
+    p { color: #555; margin-bottom: 20px; }
+
+    a, button {
+      display: inline-block;
+      margin: 8px;
+      padding: 12px 25px;
+      border-radius: 8px;
+      font-size: 16px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn-primary { background: #333; color: #fff; border: none; }
+    .btn-primary:hover { background: #444; }
+    .btn-secondary { background: #f1f1f1; color: #333; border: none; }
+    .btn-secondary:hover { background: #ddd; }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    /* Hide sections by default */
+    .page { display: none; }
+    .active { display: block; }
+
+    /* ---------- Dashboard ---------- */
+    .dashboard {
+      display: flex;
+      height: 100vh;
+      width: 100%;
+    }
+    nav {
+      background: #333;
+      color: #fff;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      position: fixed;
+      top: 0;
+      left: 0;
+    }
+    nav h1 { font-size: 22px; }
+    .sidebar {
+      width: 220px;
+      background: #222;
+      color: #fff;
+      padding: 20px;
+      margin-top: 60px; /* adjust for navbar */
+      height: calc(100vh - 60px);
+    }
+    .sidebar a {
+      display: block;
+      color: #bbb;
+      padding: 8px 0;
+      text-decoration: none;
+    }
+    .sidebar a:hover { color: #fff; }
+    .main-content {
+      flex: 1;
+      padding: 90px 30px 30px;
+      overflow-y: auto;
+    }
+    .welcome-card {
+      background: #fff;
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .post {
+      background: #fff;
+      padding: 20px;
+      margin-bottom: 15px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LANDING PAGE -->
+  <div id="landing" class="page active">
+    <div class="container">
+      <h1>Welcome to My Blog</h1>
+      <p>Read articles, write posts, and share ideas with the world.</p>
+      <button class="btn-primary" onclick="showPage('login')">Login</button>
+      <button class="btn-secondary" onclick="showPage('signup')">Sign Up</button>
+    </div>
+  </div>
+
+  <!-- LOGIN PAGE -->
+  <div id="login" class="page">
+    <div class="container">
+      <h2>Login</h2>
+      <input type="email" placeholder="Email" required>
+      <input type="password" placeholder="Password" required>
+      <button class="btn-primary" onclick="showPage('dashboard')">Login</button>
+      <p>Don't have an account? <a href="#" onclick="showPage('signup')">Sign Up</a></p>
+      <p><a href="#" onclick="showPage('landing')">← Back to Home</a></p>
+    </div>
+  </div>
+
+  <!-- SIGNUP PAGE -->
+  <div id="signup" class="page">
+    <div class="container">
+      <h2>Sign Up</h2>
+      <input type="text" placeholder="Full Name" required>
+      <input type="email" placeholder="Email" required>
+      <input type="password" placeholder="Password" required>
+      <button class="btn-primary" onclick="showPage('dashboard')">Sign Up</button>
+      <p>Already have an account? <a href="#" onclick="showPage('login')">Login</a></p>
+      <p><a href="#" onclick="showPage('landing')">← Back to Home</a></p>
+    </div>
+  </div>
+
+  <!-- DASHBOARD PAGE -->
+  <div id="dashboard" class="page">
+    <nav>
+      <h1>My Blog</h1>
+      <div>
+        <a href="#" onclick="showPage('landing')">Logout</a>
+      </div>
+    </nav>
+
+    <div class="dashboard">
+      <div class="sidebar">
+        <h2>Dashboard</h2>
+        <a href="#">🏠 Home</a>
+        <a href="#">✍ Create Post</a>
+        <a href="#">📂 My Posts</a>
+        <a href="#">⚙ Settings</a>
+      </div>
+
+      <div class="main-content">
+        <div class="welcome-card">
+          <h2>Welcome to My Dashboard</h2>
+          <p>Here you can manage your posts, create blogs, and explore content.</p>
+        </div>
+
+        <h2>Recent Posts</h2>
+        <div class="post">
+          <h3>First Blog Post</h3>
+          <p>This is a sample blog post content...</p>
+        </div>
+        <div class="post">
+          <h3>Second Blog Post</h3>
+          <p>Another example blog post content...</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function showPage(pageId) {
+      // Hide all pages
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      // Show selected page
+      document.getElementById(pageId).classList.add('active');
+    }
+  </script>
+
+</body>
+</html>
